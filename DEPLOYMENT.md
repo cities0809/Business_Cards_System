@@ -1,0 +1,2 @@
+# Cities Hub public beta.2
+Public placeholders only. No private admin or Google services. GitHub Settings → Pages → Deploy from a branch → main / (root). URL: https://cities0809.github.io/Business_Cards_System/ . vCard disabled until approved profile. PWA browser testing pending. Existing README retained.
