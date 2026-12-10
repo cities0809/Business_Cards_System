@@ -1,6 +1,6 @@
-// V1.0.2 cache refresh (public version unchanged)
-const CACHE='cities-hub-public-v1.0.2-refresh1';
-const REV='v=1.0.2-r1';
+// Public version V1.0.2; internal cache refresh only.
+const CACHE='cities-hub-public-v1.0.2-refresh2';
+const REV='v=1.0.2-r2';
 const FILES=['./','./index.html','./style-v12.css?'+REV,'./app.js?'+REV,'./manifest.webmanifest','./icon.svg','./qr.svg'];
 const scopeURL=f=>new URL(f,self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
@@ -13,19 +13,19 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
   await self.clients.claim();
 })()));
 self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;
-  // Published profile JSON remains network-only.
-  if(!FILES.some(f=>scopeURL(f)===e.request.url))return;
+  const req=e.request;
+  if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;
+  // JSON data always goes to network (HTTP revalidation); never stored by this worker.
+  if(!FILES.some(f=>scopeURL(f)===req.url))return;
   e.respondWith((async()=>{
     const c=await caches.open(CACHE);
+    const navigation=req.mode==='navigate'||req.url===scopeURL('./')||req.url===scopeURL('./index.html');
+    if(!navigation){const hit=await c.match(req);if(hit)return hit;}
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),4500);
     try{
-      const r=await fetch(e.request,{cache:'reload'});
-      if(r.ok)await c.put(e.request,r.clone());
-      return r;
-    }catch(err){
-      const saved=await c.match(e.request);
-      if(saved)return saved;
-      throw err;
-    }
+      const r=await fetch(req,{cache:navigation?'no-cache':'default',signal:ctl.signal});
+      if(!r.ok){const hit=await c.match(req);if(hit)return hit;return r;}
+      await c.put(req,r.clone());return r;
+    }catch(err){const hit=await c.match(req);if(hit)return hit;throw err;}finally{clearTimeout(timer);}
   })());
 });
