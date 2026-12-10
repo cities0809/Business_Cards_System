@@ -1,15 +1,1 @@
-{
-  "schema": 1,
-  "familyEn": "Lin",
-  "career": [
-    {
-      "titleZh": "美商傑明工程顧問股份有限公司 正工程師"
-    }
-  ],
-  "projects": [],
-  "education": [],
-  "credentials": [],
-  "givenZh": "劭宇",
-  "givenEn": "Cities",
-  "familyZh": "林"
-}
+{"schema":1,"introZh":"可以叫我小麥，已婚，有兩個可愛的女兒","notionUrl":"https://mzk-cities.notion.site/personal-intro-page","familyZh":"林","givenZh":"劭宇","familyEn":"Lin","givenEn":"Cities","career":[{"titleZh":"正工程師","titleEn":"Professional Engineer","orgZh":"美商傑明工程顧問股份有限公司","orgEn":"Stantec Taiwan","period":"2018/03 開始","detailZh":"主要執行水處理廠單元設計，包含污水、再生水、海淡等"}],"projects":[],"education":[],"credentials":[]}
