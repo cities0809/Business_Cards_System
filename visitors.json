@@ -1,6 +1,1 @@
-{
-  "schema": 1,
-  "endpoint": "",
-  "exchange": false,
-  "message": false
-}
+{"schema":1,"endpoint":"https://script.google.com/macros/s/AKfycbw9AWicgWvYnxNaQ-2PRnKVW7QP6HVkYg5vwNWIrcPqayk2J9W7jyDgXXUgQZTby04E/exec","exchange":true,"message":true}
