@@ -1,6 +1,6 @@
 // Public version V1.0.4; internal cache refresh only.
-const CACHE='cities-hub-public-v1.0.4-refresh1';
-const REV='v=1.0.4-r1';
+const CACHE='cities-hub-public-v1.0.4-refresh2';
+const REV='v=1.0.4-r2';
 const FILES=['./','./index.html','./style-v12.css?'+REV,'./app.js?'+REV,'./manifest.webmanifest','./icon.svg','./qr.svg','./admin-entry.js?'+REV];
 const scopeURL=f=>new URL(f,self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
