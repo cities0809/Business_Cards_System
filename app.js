@@ -10,7 +10,8 @@
   const safeText=(v,n=2000)=>typeof v==='string'?v.slice(0,n):'';
   function https(v,notion=false){try{const u=new URL(v);if(u.protocol!=='https:'||u.username||u.password)return '';if(notion&&!/(^|\.)(notion\.so|notion\.site|notion\.com)$/i.test(u.hostname))return '';return u.href;}catch(_){return '';}}
   function cleanProfile(raw){const p={};for(const k of ['zh','en','companyZh','companyEn','roleZh','roleEn','department','email','phone','ext','mobile','website','addressZh','addressEn','taxId','intro'])p[k]=safeText(raw?.[k]);for(const k of ['avatar','front','back']){const v=raw?.[k];if(typeof v==='string'&&v.length<=500000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v))p[k]=v;}return p;}
-  function cleanProfessional(raw){const p={};if(!raw||raw.schema!==1)return p;for(const k of ['introZh','introEn','familyZh','givenZh','familyEn','givenEn'])p[k]=safeText(raw[k]);p.notionUrl=https(raw.notionUrl,true);for(const g of ['career','projects','education','credentials'])p[g]=(Array.isArray(raw[g])?raw[g]:[]).slice(0,30).map(r=>Object.fromEntries(['titleZh','titleEn','orgZh','orgEn','period','detailZh','detailEn'].map(k=>[k,safeText(r?.[k])]))).filter(r=>r.titleZh||r.titleEn);return p;}
+  const HERO_DEFAULTS={heroKickerZh:'城市 × 工程 × 科技 × 生活',heroKickerEn:'Cities × Engineering × Technology × Life',heroTitleZh:'在自己的麥田裡，持續耕耘，自在生長。',heroTitleEn:'Cultivate your own field. Keep growing, freely and steadily.',heroTagline:'Keep growing. Keep creating. Keep exploring.'};
+  function cleanProfessional(raw){const p={};if(!raw||raw.schema!==1)return p;for(const k of ['introZh','introEn','familyZh','givenZh','familyEn','givenEn'])p[k]=safeText(raw[k]);for(const k of Object.keys(HERO_DEFAULTS))p[k]=safeText(raw[k],250).trim();p.notionUrl=https(raw.notionUrl,true);for(const g of ['career','projects','education','credentials'])p[g]=(Array.isArray(raw[g])?raw[g]:[]).slice(0,30).map(r=>Object.fromEntries(['titleZh','titleEn','orgZh','orgEn','period','detailZh','detailEn'].map(k=>[k,safeText(r?.[k])]))).filter(r=>r.titleZh||r.titleEn);return p;}
   function cleanModules(raw){return (Array.isArray(raw)?raw:[]).slice(0,50).filter(m=>m&&m.enabled!==false&&m.visible!==false).map(m=>({zh:safeText(m?.zh,150),en:safeText(m?.en,150),url:https(m?.url)||(/^#\/(about|portfolio|tools)$/.test(m?.url)?m.url:'')})).filter(m=>m.url&&(m.zh||m.en));}
   function extLink(label,url,cls='btn'){const a=el('a',cls,label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
   function btn(label,fn,cls=''){const b=el('button',cls,label);b.type='button';b.onclick=fn;return b;}
@@ -52,8 +53,17 @@
     shell.append(actions,internalLink(t('進入麥田圈','Enter Wheatfield Circle'),'#/circle','btn circle-entry'));
     main.append(shell);
   }
+  function renderCircleHero(){
+    const hero=el('section','circle-hero'),custom=Object.keys(HERO_DEFAULTS).every(k=>professional[k]),h=custom?professional:HERO_DEFAULTS;
+    const title=el('h2','circle-hero-title',pick(h.heroTitleZh,h.heroTitleEn));title.id='circle-hero-title';
+    hero.setAttribute('aria-labelledby',title.id);
+    hero.append(el('p','circle-hero-kicker',pick(h.heroKickerZh,h.heroKickerEn)),title,el('p','circle-hero-tagline',h.heroTagline),el('div','circle-hero-rule'));
+    const nav=el('nav','circle-hero-nav');nav.setAttribute('aria-label',t('麥田圈區塊','Wheatfield Circle sections'));
+    for(const [zh,english,id] of [['關於我','About me','about'],['專業經歷','Experience','experience'],['我的作品','Portfolio','portfolio']])nav.append(internalLink(t(zh,english),'#/circle/'+id,'circle-hero-link'));
+    hero.append(nav);return hero;
+  }
   function renderCircle(main){
-    const wrap=el('div','circle-shell');wrap.append(internalLink(t('← 返回數位名片','← Back to business card'),'#/','back-link'),el('h1','circle-title',circleTitle()));
+    const wrap=el('div','circle-shell');wrap.append(internalLink(t('← 返回數位名片','← Back to business card'),'#/','back-link'),el('h1','circle-title',circleTitle()),renderCircleHero());
     const about=el('section','circle-section about-section');about.id='about';
     about.append(el('h2','section-label',t('個人與專業簡介','PERSONAL / PROFESSIONAL')));
     const identity=el('div','identity'),avatar=el('div','avatar','CL');if(profile.avatar){const im=el('img');im.src=profile.avatar;im.alt=t('個人照片','Portrait');avatar.replaceChildren(im);}
