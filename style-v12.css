@@ -15,3 +15,9 @@ footer{padding:16px 0 24px;border-top:1px solid var(--line);color:var(--muted);f
 
 /* V1.0.3 visitor entry points */
 .visitor-connect{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}.visitor-connect-title{font-size:14px;color:var(--muted);letter-spacing:.06em;margin:0 0 12px}.visitor-connect-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.visitor-connect-button{border-color:var(--orange);overflow-wrap:anywhere;min-height:52px;padding:10px 8px;font-size:15px}.visitor-connect-button:hover{background:#fff0e9}@media(max-width:340px){.visitor-connect-actions{grid-template-columns:1fr}}
+
+/* V1.0.4 — Wheatfield Circle back to top */
+.circle-back-to-top{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:20;width:48px;height:48px;min-height:48px;border:0;border-radius:50%;padding:0;background:var(--orange);color:var(--white);font-size:27px;font-weight:700;line-height:1;box-shadow:0 4px 14px #0003;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
+.circle-back-to-top.is-visible{opacity:1;visibility:visible;pointer-events:auto}.circle-back-to-top:hover{background:#d45120}.circle-back-to-top:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+@media(max-width:680px){.circle-back-to-top{right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:44px;height:44px;min-height:44px;font-size:25px}}
+@media(prefers-reduced-motion:reduce){.circle-back-to-top{transition:none}}
