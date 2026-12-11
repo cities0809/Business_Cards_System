@@ -1,0 +1,1 @@
+(()=>{let taps=[];document.getElementById('adminTrigger').addEventListener('click',()=>{const now=Date.now();taps=taps.filter(x=>now-x<=3000);taps.push(now);if(taps.length>=5){taps=[];location.href='./admin/';}});})();
