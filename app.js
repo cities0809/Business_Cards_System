@@ -51,6 +51,24 @@
     const actions=el('div','card-actions'),save=btn(t('儲存聯絡人','Save contact'),saveContact,'action-button');save.disabled=!name;
     actions.append(save,btn('QR code',showQR,'action-button'),btn(t('分享','Share'),share,'action-button'));
     shell.append(actions,internalLink(t('進入麥田圈','Enter Wheatfield Circle'),'#/circle','btn circle-entry'));
+    const connect=el('section','visitor-connect');connect.setAttribute('aria-label',t('與我聯繫','Let’s connect'));
+    connect.append(el('h2','visitor-connect-title',t('與我聯繫','LET’S CONNECT')));
+    const connectActions=el('div','visitor-connect-actions');
+    for(const [kind,label] of [['exchange',t('交換名片','Exchange business cards')],['message',t('留下訊息','Leave a message')]]){
+      const action=btn(label,async()=>{
+        if(isPreview){show(t('預覽模式','Preview mode'),el('p','',t('預覽不會傳送資料。','Preview does not submit data.')));return;}
+        action.disabled=true;
+        try{
+          const cfg=await readJson('visitors.json',true);
+          if(!cfg||cfg.schema!==1||cfg[kind]!==true||!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(cfg.endpoint||'')){
+            show(t('尚未開放','Not available yet'),el('p','',t('收件功能正在準備中，請先使用名片上的聯絡資訊。','This feature is not available yet. Please use the contact details on the card.')));return;
+          }
+          const url=new URL(cfg.endpoint);url.searchParams.set('kind',kind);url.searchParams.set('lang',en?'en':'zh');location.assign(url.href);
+        }catch(_){show(t('暫時無法連線','Temporarily unavailable'),el('p','',t('請稍後再試。','Please try again later.')));}
+        finally{action.disabled=false;}
+      },'visitor-connect-button');connectActions.append(action);
+    }
+    connect.append(connectActions);shell.append(connect);
     main.append(shell);
   }
   function renderCircleHero(){
